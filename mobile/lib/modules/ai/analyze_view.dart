@@ -19,7 +19,7 @@ class AnalyzeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _repo.aiProvider().then((p) => provider.value = p).catchError((_) => null);
+    _repo.aiProvider().then((p) => provider.value = p, onError: (_) {}); // the label is optional
   }
 
   Future<void> paste() async {

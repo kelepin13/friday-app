@@ -3,13 +3,15 @@
 # permissions the app needs, and fetches packages. Safe to run again.
 set -e
 cd "$(dirname "$0")"
-flutter create . --org com.kelvinharianto --project-name jobhunt --platforms android,ios
+flutter create . --org com.kelvinharianto --project-name friday_app --platforms android,ios
 
 MANIFEST=android/app/src/main/AndroidManifest.xml
 # Android blocks plain HTTP by default; during development the APIs run on http://10.0.2.2.
 if ! grep -q usesCleartextTraffic "$MANIFEST"; then
   sed -i.bak 's/<application/<application android:usesCleartextTraffic="true"/' "$MANIFEST" && rm -f "$MANIFEST.bak"
 fi
+# The name under the app icon.
+sed -i.bak 's/android:label="[^"]*"/android:label="Friday"/' "$MANIFEST" && rm -f "$MANIFEST.bak"
 # Microphone (voice messages to Friday) and notifications (Android 13+).
 for perm in RECORD_AUDIO POST_NOTIFICATIONS; do
   if ! grep -q "android.permission.$perm" "$MANIFEST"; then
@@ -23,6 +25,9 @@ sed -i.bak 's/minSdk = flutter.minSdkVersion/minSdk = 23/; s/minSdkVersion flutt
 PLIST=ios/Runner/Info.plist
 if [ -x /usr/libexec/PlistBuddy ] && ! grep -q NSMicrophoneUsageDescription "$PLIST"; then
   /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Talk to Friday with voice messages.'" "$PLIST"
+fi
+if [ -x /usr/libexec/PlistBuddy ]; then
+  /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Friday" "$PLIST" 2>/dev/null || true
 fi
 
 # flutter create adds a counter-app widget test that does not apply to this app.

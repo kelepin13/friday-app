@@ -19,3 +19,4 @@ mobile/ios/
 mobile/lib/firebase_options.dart
 mobile/.idea/
 *.iml
+.idea/

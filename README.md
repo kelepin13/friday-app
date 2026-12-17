@@ -1,6 +1,6 @@
-# Job Hunt Tracker
+# Friday app
 
-A mobile app (Android and iOS) for tracking job applications, with an AI assistant that scores how well a job fits you and drafts cover letters. It is also the phone app for [Friday](https://github.com/kelepin13/friday), a personal assistant: chat and voice messages, a Today overview of your day, and push notifications for the morning briefing, reminders and replies from companies.
+My personal app (Android and iOS) for [Friday](https://github.com/kelepin13/friday), my AI assistant: chat and voice messages, a Today overview of my day (schedule, inbox, reminders), and push notifications for the morning briefing, reminders and replies from companies. It has a job hunt tracker built in, with AI that scores how well a job fits me and drafts cover letters.
 
 | | |
 |---|---|
@@ -23,7 +23,7 @@ A mobile app (Android and iOS) for tracking job applications, with an AI assista
 ## Project structure
 
 ```
-jobhunt/
+friday-app/
 ├── backend/     NestJS API (src/auth, src/users, src/applications, src/ai)
 └── mobile/      Flutter app (lib/modules/<screen>, lib/data, lib/services)
 ```
@@ -78,7 +78,7 @@ flutter run --dart-define=API_URL=http://192.168.1.10:3000/api
 
 Friday's app API is expected on port 8080 of the same computer (`--dart-define=FRIDAY_URL=http://192.168.1.10:8080/friday` on a real phone; start Friday with `APP_BIND=0.0.0.0`).
 
-On a server with HTTPS (both APIs behind one address, see Friday's `docs/deploy-oracle.md`), one setting is enough:
+On a server with HTTPS (both APIs behind one address, see [Friday's deploy guide](https://github.com/kelepin13/friday/blob/main/docs/deploy-oracle.md)), one setting is enough:
 
 ```bash
 flutter build apk --release --dart-define=SERVER_URL=https://kelvin-friday.duckdns.org

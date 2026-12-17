@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jobhunt/data/models/app_status.dart';
-import 'package:jobhunt/data/models/friday_models.dart';
-import 'package:jobhunt/data/models/models.dart';
+import 'package:friday_app/data/models/app_status.dart';
+import 'package:friday_app/data/models/friday_models.dart';
+import 'package:friday_app/data/models/models.dart';
 
 void main() {
   test('parses an application with an AI summary', () {
