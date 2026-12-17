@@ -1,0 +1,22 @@
+# Production-like setup: API + PostgreSQL.  docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: jobhunt
+      POSTGRES_PASSWORD: jobhunt
+      POSTGRES_DB: jobhunt
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+  api:
+    build: .
+    depends_on: [db]
+    ports: ["3000:3000"]
+    environment:
+      DB_TYPE: postgres
+      DATABASE_URL: postgres://jobhunt:jobhunt@db:5432/jobhunt
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in your shell or a .env file}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+volumes:
+  pgdata:
